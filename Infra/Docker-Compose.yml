@@ -45,3 +45,11 @@ services:
       - gitea
     volumes:
       - postgres-data:/var/lib/postgresql/data
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: cloudflared
+    command: tunnel --no-autoupdate run --token ${CF_TOKEN}
+    restart: unless-stopped
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
