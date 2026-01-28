@@ -20,8 +20,30 @@ services:
       - GITEA__database__NAME=gitea
       - GITEA__database__USER=gitea
       - GITEA__database__PASSWD=${POSTGRES_PASSWORD}
-    env_file:
-      - .env
+      # Gitea customisation.
+      # Root.
+      - GITEA____APP_NAME=Deoxie | Git
+      - GITEA____RUN_USER=git
+      - GITEA____WORK_PATH=/data/gitea
+      - GITEA____RUN_MODE=prod
+      # Server.
+      - GITEA__server__SSH_DOMAIN=git.deoxie.com
+      - GITEA__server__DOMAIN=git.deoxie.com
+      - GITEA__server__HTTP_PORT=3000
+      - GITEA__server__ROOT_URL=https://git.deoxie.com/
+      - GITEA__server__LANDING_PAGE=explore
+      # Service.
+      - GITEA__service__DISABLE_REGISTRATION=true
+      - GITEA__service__ENABLE_CAPTCHA=true
+      - GITEA__service__DEFAULT_KEEP_EMAIL_PRIVATE=true
+      - GITEA__service__DEFAULT_ALLOW_CREATE_ORGANIZATION=false
+      # UI.
+      - GITEA__ui__THEMES=gitea,arc-green,github-dark
+      - GITEA__ui__DEFAULT_THEME=github-dark
+      # Other.
+      - GITEA__other__SHOW_FOOTER_VERSION=false
+      - GITEA__other__SHOW_FOOTER_TEMPLATE_LOAD_TIME=false
+      - GITEA__other__SHOW_FOOTER_POWERED_BY=false
     restart: always
     networks:
       - gitea
