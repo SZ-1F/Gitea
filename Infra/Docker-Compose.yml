@@ -32,6 +32,7 @@ services:
       - GITEA__server__HTTP_PORT=3000
       - GITEA__server__ROOT_URL=https://git.deoxie.com/
       - GITEA__server__LANDING_PAGE=explore
+      - GITEA__server__LFS_START_SERVER=false
       # Service.
       - GITEA__service__DISABLE_REGISTRATION=true
       - GITEA__service__ENABLE_CAPTCHA=true
@@ -43,7 +44,7 @@ services:
       # Other.
       - GITEA__other__SHOW_FOOTER_VERSION=false
       - GITEA__other__SHOW_FOOTER_TEMPLATE_LOAD_TIME=false
-      - GITEA__other__SHOW_FOOTER_POWERED_BY=false
+      - GITEA__other__SHOW_FOOTER_POWERED_BY=true
     restart: always
     networks:
       - gitea
