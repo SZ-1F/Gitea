@@ -36,6 +36,9 @@ services:
       # Service.
       - GITEA__service__DISABLE_REGISTRATION=true
       - GITEA__service__ENABLE_CAPTCHA=true
+      - GITEA__service__CAPTCHA_TYPE=cfturnstile
+      - GITEA__service__CF_TURNSTILE_SITEKEY=${CF_TURNSTILE_SITEKEY}
+      - GITEA__service__CF_TURNSTILE_SECRET=${CF_TURNSTILE_SECRET}
       - GITEA__service__DEFAULT_KEEP_EMAIL_PRIVATE=true
       - GITEA__service__DEFAULT_ALLOW_CREATE_ORGANIZATION=false
       # UI.
