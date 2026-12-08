@@ -85,6 +85,7 @@ services:
       - "host.docker.internal:host-gateway"
     labels:
       - com.centurylinklabs.watchtower.enable=true
+    network_mode: host
 
   # Automatic updates.
   watchtower:
